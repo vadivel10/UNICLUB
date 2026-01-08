@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNICLUB</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="shortcut icon" href="asset/trolley.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  </head>
+  <body class="overflow-x-hidden">
+    
+    <header
+      class="flex flex-col items-center h-15 sticky top-0 justify-between p-5 bg-black w-full text-white overflow-x-hidden  md:flex-row gap-3"
+    >
+      <div class="w-full flex items-center justify-between md:w-fit">
+        <div class="">
+          <h1
+            class="flex items-center justify-center gap-1 text-3xl font-bold text--500 tracking-widest cursor-pointer"
+          ><i class="fa-solid fa-skull-crossbones text-3xl font-bold text-red-500"></i>
+          UNICLUB
+          </h1>
+        </div>
+        <div id="menubar" class="md:hidden">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+      <div class="w-full md:w-1/3">
+        <input
+          type="search"
+          class="w-full shadow-2xl rounded-2xl px-3 h-10 hover:text-white bg-yellow-500 text-black"
+          id=""
+          placeholder="Search A Product"
+        />
+      </div>
+
+      <div
+        class="w-full flex flex-col items-end gap-10 md:flex-row gap-10 md:w-fit"
+      >
+        <nav
+          class="flex flex-col items-center gap-5 md:flex-row items-center gap-10"
+        >
+          <ul
+            class="flex flex-col items-start gap-5 md:flex-row items-center gap-10 [&_li]:cursor-pointer"
+          >
+            <li
+              data-page="home"
+              class="text-grey-600 border-b-2 h-8 rounded border-transparent hover:border-red-500 hover:text-red-500"
+            >
+              HOME
+            </li>
+            <li
+              data-page="shop"
+              class="text-grey-600 border-b-2 h-8 rounded border-transparent hover:border-red-500 hover:text-red-500"
+            >
+              SHOP
+            </li>
+            <li
+              data-page="about"
+              class="text-grey-600 border-b-2 h-8 rounded border-transparent hover:border-red-500 hover:text-red-500"
+            >
+              ABOUT
+            </li>
+            <li
+              data-page="profile"
+              class="text-grey-600 border-b-2 h-8 rounded border-transparent hover:border-red-500 hover:text-red-500"
+            >
+              PROFILE
+            </li>
+          </ul>
+
+          <div>
+            <i
+              id="cart"
+              class="fa-solid fa-cart-shopping cursor-pointer text-white text-2xl hover:text-green-500"
+            ></i>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <aside
+      class="hidden overflow-y-auto fixed top-0 left-0 h-[90-vh] w-[340px] bg-black shadow-2xl md:w-[500px] bg-black shadow-2xl p-3"
+    >
+      <div class="text-white flex items-center justify-between text-xl">
+        <h1 class="flex gap-1 items-center">
+          <img src="asset/trolley.png" alt="" class="h-14" />
+          <span
+            id="number"
+            class="text-xl text-center rounded-2xl px-2 mb-6 bg-red-500"
+          ></span>
+        </h1>
+
+        <h1 id="totalprice"></h1>
+      </div>
+      <ul class="flex-col text-white"></ul>
+    </aside>
+    <main>
+      <section  id="home" class="">
+        <div
+          class="h-screen bg-[url('./asset/home.png')] bg-cover bg-no-repeat bg-center h-[30vh] flex justify-around items-center"
+        >
+          <div
+            class="bg-lime-500 rounded-3xl h-[50vh] w-[80vw] md:w-1/2 p-3 lg:w-2/6 flex flex-col gap-3 items-center justify-center"
+          >
+            <h1 class="font-bold text-4xl md:text-6xl text-center">
+              S T R E E T <br />
+              W E A R S
+            </h1>
+            <p class="font-bold w-75 text-center">
+              HIGH QUALITY COOL T-SHIRTS FOR STREET FASHION
+            </p>
+            <button
+              class="outline hover:bg-black-500 hover:text-white rounded-3xl px-10 py-3"
+            >
+              SHOPPING NOW
+              <i id="arrow" class="fa-solid fa-arrow-right text-2xl"></i>
+            </button>
+          </div>
+          <div></div>
+        </div>
+
+
+        <!-- section2 -->
+        <div class="">
+          <div class="p-3 md:p-7 lg:p-10 flex flex-col gap-3">
+            <h1 class="tracking-widest text-xl md:text-2xl lg:text-3xl">
+              TOP BRANDS
+            </h1>
+            <p class="tracking-wider font-bold text-xl md:text-4xl lg:text-5xl">
+              BUY FROM YOUR FAVOURITE BRANDS
+            </p>
+          </div>
+
+          
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 ">
+            <!-- Adidas page -->
+
+            <div class="p-5 border">
+              <div class="h-5 md:h-10">
+                <h1 class="tracking-widest text-xl">Since 1975</h1>
+              </div>
+              <figure class="flex justify-center items-center">
+                <img src="./asset/Adidas.png" alt="" />
+              </figure>
+            </div>
+
+            <!-- puma page -->
+
+            <div class="p-5 border">
+
+              <div class="h-5 md:h-10">
+                <h1 class="tracking-widest text-xl">Since 1975</h1>
+              </div>
+              <figure class="flex justify-center items-center">
+                <img src="./asset/Puma.png" alt="" />
+              </figure>
+            </div>
+
+            <!-- nike page -->
+
+            <div class="p-5 border">
+              <div class="h-5 md:h-10">
+                <h1 class="tracking-widest text-xl">Since 1975</h1>
+              </div>
+              <figure class="flex justify-center items-center">
+                <img src="./asset/Nike.png" alt="" />
+              </figure>
+            </div>
+          </div>
+        </div> 
+
+        <!-- section3 -->
+         
+        <!-- section2 -->
+        <div class=" bg-yellow-500 mt-5">
+          <div class="p-3 md:p-7 lg:p-10 flex flex-col gap-3">
+            <h1 class="tracking-widest text-xl md:text-xl lg:text-2xl">
+              WE RECOMMAND
+            </h1>
+            <p class="tracking-wider font-bold text-xl md:text-4xl lg:text-5xl">
+              NEW ARRIVALS
+            </p>
+          </div>
+
+          
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 ">
+            <!-- shoe1 page -->
+
+            <div class="">
+              
+              <figure class=" flex flex-col justify-center items-start p-3">
+                <img src="./asset/shoe1.png" class="bg-gray-500 h-[59vh] w-full" alt="" />
+                <h1 class="tracking-widest text-xl">Nike</h1>
+                  <h1 class="tracking-widest text-2xl">SAMBA OG</h1>
+                  <p>₹4,000.00  <del>₹10000.00</del></p>
+                  <div class="border w-full flex justify-center hover:bg-gray-700 hover:text-white mt-2">
+                    <button class=" text-center p-2 ">BUY NOW</button>
+                  </div>
+              </figure>
+
+            </div>
+
+            <!-- hoodie1 page -->
+
+          <div class="">
+              
+              <figure class=" flex flex-col justify-center items-start p-3">
+                <img src="./asset/hoodie2.png" class="bg-gray-500 h-[59vh] w-full" alt="" />
+                <h1 class="tracking-widest text-xl">Jordan Brand</h1>
+                  <h1 class="tracking-widest text-2xl">HOODIE</h1>
+                  <p>₹5,000.00  <del>₹15,000.00</del></p>
+                  <div class="border w-full flex justify-center hover:bg-gray-700 hover:text-white mt-2">
+                    <button class=" text-center p-2 ">BUY NOW</button>
+                  </div>
+              </figure>
+
+            </div>
+
+            <!-- shoe2 page -->
+
+         <div class="">
+              
+              <figure class=" flex flex-col justify-center items-start p-3">
+                <img src="./asset/shoe2.png" class="bg-gray-500 h-[59vh] w-full" alt="" />
+                <h1 class="tracking-widest text-xl">Puma</h1>
+                  <h1 class="tracking-widest text-2xl">Cloud Runner</h1>
+                  <p>₹8,000.00  <del>₹15,000.00</del></p>
+                  <div class="border w-full flex justify-center hover:bg-gray-700 hover:text-white mt-2">
+                    <button class=" text-center p-2 ">BUY NOW</button>
+                  </div>
+              </figure>
+
+            </div>
+
+
+            <!-- hoodie2 -->
+
+            <div class="">
+              
+              <figure class=" flex flex-col justify-center items-start p-3">
+                <img src="./asset/hoodie.png" class="bg-gray-500 h-[59vh] w-full" alt="" />
+                <h1 class="tracking-widest text-xl">Adidas Originals</h1>
+                  <h1 class="tracking-widest text-2xl">HOODIE</h1>
+                  <p>₹2,000.00  <del>₹10,000.00</del></p>
+                  <div class="border w-full flex justify-center hover:bg-gray-700 hover:text-white mt-2">
+                    <button  class=" text-center p-2 ">BUY NOW</button>
+                  </div>
+              </figure>
+
+            </div>
+          </div>
+        </div>
+
+
+
+        <!-- section4 -->
+        <div class="bg-gray-800 mt-5">
+          <div class="p-3 md:p-7 lg:p-10">
+            <p
+              class="tracking-wider font-bold text-xl text-white md:text-4xl lg:text-5xl"
+            >
+              STREET WEAR COLLECTIONS
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
+            <!-- img1 page -->
+
+            <div class="p-2 w-full">
+              <figure class="flex justify-center items-center">
+                <img src="./asset/section3 img1.png"  class="w-full" />
+              </figure>
+            </div>
+
+            <!-- img2 page -->
+
+            <div class="p-2">
+              <figure class="flex justify-center items-center">
+                <img src="./asset/section3 img2.png" alt="" />
+              </figure>
+            </div>
+
+            <!-- img3 page -->
+
+            <div class="p-2">
+              <figure class="flex justify-center items-center">
+                <img src="./asset/section3 img3.png" alt="" />
+              </figure>
+            </div>
+          </div>
+          <div class="bg-[url('./asset/home1.png')] bg-no-repeat bg-cover h-[100vh] md:h-[60vh] grid grid-cols-1 gap-5 p-7 md:p-20 place-items-center md:grid-cols-2 w-full">
+            <div class="flex flex-col gap-5 ">
+              <h1 class="font-bold text-6xl text-white">Get 20% OFF <br> on your first <br> purchase</h1>
+              <p class="font-bold text-2xl text-red-500">Sign Up for our newsletter and never miss any offers</p>
+            </div>
+            <div  class="flex flex-col gap-5">
+              <div>
+                
+              <input type="email" placeholder="Type Your Email" class="outline p-4 px-3 w-100 bg-white">
+              </div>
+             <div>
+               <button id="homebtn" class="tracking-widest p-4 px-3  w-100 text-white  bg-black hover:bg-gray-500">REGISTER IT'S NOW </button>
+             </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+      <section id="about">
+        <div>
+          <div class=" border  bg-[url('./asset/about.png')] bg-cover bg-no-repeat  h-[100vh] flex flex-col md:flex-row md:justify-between  items-center p-5    overflow-x-hidden">
+            <div class="flex flex-col justify-start  text-white p-5 md:pt-35 gap-7">
+              <i class="fa-brands fa-apple text-white text-8xl"></i>
+              <h1 class="tracking-widest font-bold text-3xl md:text-5xl"> SPORTS WEAR FOR <br> THE LONG <br> RUN</h1>
+             <div>
+               <button id="aboutbtn" class="font bold outline px-20 rounded-3xl p-3">Explore</button>
+             </div>
+            </div>
+            <!-- content -->
+             <div class="text-xl  text-white  md:flex-col p-10 text-center border bg-white/50 rounded-2xl md:text-3xl">
+              <p>YOUR SPORTS</p>
+              <p>ACCESSORIES</p>
+              <p>ALL IN ONE PLACE</p>
+             </div>
+
+          </div>
+          <div class="p-10 text-center flex flex-col gap-10">
+            <div>
+              <h1 class="text-6xl">Abouts Us</h1>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <figure>
+                <img src="./asset/about2.png" alt="">
+              </figure>
+              <div class="flex flex-col items-center justify-center gap-3">
+                <h1 class="text-3xl font-bold tracking-widest">OUR MISSION</h1>
+                <p class="text-xl">Habitant eros tristique enim phasellus proin feugiat vulputate id sollicitudin accumsan, lacus ultricies in ridiculus integer per egestas molestie sociosqu orci nisl, mus mauris class inceptos euismod mi quisque ad cursus. Justo porta non.</p>
+              </div>
+            </div>
+
+             <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div class="flex flex-col items-center justify-center gap-3">
+                <h1 class="text-3xl font-bold tracking-widest">WHY WE ARE US?</h1>
+                <p class="text-xl">Wegestas molestie sociosqu orci nisl, mus mauris class inceptos euismod mi quisque ad cursus. Justo porta non.Habitant eros tristique enim phasellus proin feugiat vulputate id sollicitudin accumsan, lacus ultricies in ridiculus integer per.</p>
+              </div>
+              <figure>
+                <img src="./asset/about3.png" alt="">
+              </figure>
+              
+            </div>
+
+            
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <figure>
+                <img src="./asset/about4.png" alt="">
+              </figure>
+              <div class="flex flex-col items-center justify-center gap-3">
+                <h1 class="text-3xl font-bold tracking-widest">OUR DIRECTOR</h1>
+                <p class="text-xl">Donec ultricies convallis facilisis. Morbi at risus laoreet, mattis odio quis, volutpat quam. Sed sit amet lectus interdum, lobortis velit vitae, efficitur est. Integer nec erat ac augue lobortis tristique. Proin non tortor vitae libero rutrum posuere.</p>
+                <h1 class="text-3xl font-semi-bold">Maria Dwayne</h1>
+              </div>
+            </div>
+
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 p-10">
+            <div  class="flex flex-col gap-3">
+              <i class="fa-solid fa-cart-shopping text-3xl"></i>
+              <h1 class="text-3xl font-bold">Free Delivery</h1>
+              <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque</p>
+            </div>
+             <div class="flex flex-col gap-3">
+           <i class="fa-regular fa-circle-check text-3xl"></i>
+              <h1 class="text-3xl font-bold">100% Secure Payment</h1>
+              <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque</p>
+            </div>
+             <div class="flex flex-col gap-3">
+              <i class="fa-solid fa-award text-3xl"></i>
+              <h1 class="text-3xl font-bold">Quality Guarntee</h1>
+              <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque</p>
+            </div>
+             <div class="flex flex-col gap-3">
+              <i class="fa-solid fa-dollar-sign text-3xl"></i>
+              <h1 class="text-3xl font-bold">Daily Offer</h1>
+              <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque</p>
+            </div>
+            
+          </div>
+
+
+        </div>
+      </section>
+      <section id="profile">
+        <div>
+
+          <!-- section-1 -->
+
+
+          <div class="grid grid-cols-1 md:grid-cols-2 p-10 bg-yellow-500">
+            <div class="flex flex-col gap-5 mt-5 md:mt-30 lg:mt-30">
+              <h1 class="font-bold text-4xl md:text-5xl lg:text-7xl text-red-500">Step Into Your <br>Spotlight</h1>
+              <p class="font-bold text-2xl text-white">Discover fashion that celebrates confidence, elegance, and the modern woman</p>
+              <h1 class="font-bold text-3xl md:text-4xl lg:text-5xl text-red-500">Effortlessly Stylish For Winter</h1>
+              <div>
+                <button id="profilebtn" class="outline p-3 px-10 bg-green-600 text-white">Shop Now</button>
+              </div>
+            </div>
+
+            <div>
+              <figure>
+                <img src="./asset/profile4.png" alt="">
+              </figure>
+            </div>
+          </div>
+
+
+          <!-- section-2 -->
+
+
+
+          <div>
+            <h1 class="font-bold text-7xl flex items center justify-center mt-5">Our Staff</h1>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 p-3 gap-5 mt-5">
+            <div> 
+              <figure>
+                <img src="./asset/profile2.png" class=" rounded-xl w-full" alt="">
+              </figure>
+              <div class="text-center flex flex-col gap-2">
+                <h1 class="font-bold text-4xl">Will Jacks</h1>
+                <h3 class="font-bold text-2xl">Director</h3>
+                <div>
+                  <i class="fa-brands fa-square-facebook text-4xl text-sky-500"></i>
+                  <i class="fa-brands fa-square-instagram text-4xl text-pink-500"></i>
+                  <i class="fa-brands fa-square-twitter text-4xl text-sky-600"></i>
+                  <i class="fa-brands fa-square-youtube text-4xl text-red-500"></i>
+                </div>
+              </div>
+            </div>
+            <div>
+              <figure>
+                <img src="./asset/profile1.png" class=" rounded-xl w-full" alt="">
+              </figure>
+              <div class="text-center flex flex-col gap-2">
+                <h1 class="font-bold text-4xl">Laura Wat</h1>
+                <h3 class="font-bold text-2xl">Manager</h3>
+                <div>
+                  <i class="fa-brands fa-square-facebook text-4xl text-sky-500"></i>
+                  <i class="fa-brands fa-square-instagram text-4xl text-pink-500"></i>
+                  <i class="fa-brands fa-square-twitter text-4xl text-sky-600"></i>
+                  <i class="fa-brands fa-square-youtube text-4xl text-red-500"></i>
+                </div>
+              </div>
+            </div>
+            <div>
+              <figure>
+                <img src="./asset/profile.png" class=" rounded-xl w-full" alt="">
+              </figure>
+              <div class="text-center flex flex-col gap-2">
+                <h1 class="font-bold text-4xl">Marvin</h1>
+                <h3 class="font-bold text-2xl">Supplier</h3>
+                <div>
+                  <i class="fa-brands fa-square-facebook text-4xl text-sky-500"></i>
+                  <i class="fa-brands fa-square-instagram text-4xl text-pink-500"></i>
+                  <i class="fa-brands fa-square-twitter text-4xl text-sky-600"></i>
+                  <i class="fa-brands fa-square-youtube text-4xl text-red-500"></i>
+                </div>
+              </div>
+            </div>
+            <div>
+              <figure>
+                <img src="./asset/profile3.png" class=" rounded-xl w-full" alt="">
+              </figure>
+              <div class="text-center flex flex-col gap-2">
+                <h1 class="font-bold text-4xl">Michael</h1>
+                <h3 class="font-bold text-2xl">Product Head</h3>
+                <div>
+                  <i class="fa-brands fa-square-facebook text-4xl text-sky-500"></i>
+                  <i class="fa-brands fa-square-instagram text-4xl text-pink-500"></i>
+                  <i class="fa-brands fa-square-twitter text-4xl text-sky-600"></i>
+                  <i class="fa-brands fa-square-youtube text-4xl text-red-500"></i>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- section-3 -->
+
+          <div class="flex items-center justify-center mt-10">
+            <h1 class="font-bold text-4xl md:text-5xl lg:text-7xl">Our Testimonals</h1>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5 p-3 ">
+            <div class="flex flex-col items-center justify-center p-5 gap-3 rounded-2xl bg-orange-500 text-white">
+              <figure class="">
+                <img src="./asset/profile2.png" class="h-[10vh] outline rounded-4xl" alt="">
+              </figure>
+              <h1 class="font-bold text-2xl">Billy</h1>
+              <p class="text-center font-bold">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nesciunt officia quam sed nam. Obcaecati quis nostrum nesciunt quibusdam numquam quia eius cupiditate repellendus sequi </p>
+            </div>
+               <div class=" flex flex-col items-center justify-center p-5 gap-3 rounded-2xl  bg-orange-500 text-white ">
+              <figure class="">
+                <img src="./asset/profile.png" class="h-[10vh] outline rounded-4xl" alt="">
+              </figure>
+              <h1 class="font-bold text-2xl">Sam</h1>
+              <p class="text-center font-bold">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nesciunt officia quam sed nam. Obcaecati quis nostrum nesciunt quibusdam numquam quia eius cupiditate repellendus sequi </p>
+            </div>
+               <div class=" flex flex-col items-center justify-center p-5 gap-3 rounded-2xl  bg-orange-500 text-white">
+              <figure class="">
+                <img src="./asset/profile3.png" class="h-[10vh] outline rounded-4xl" alt="">
+              </figure>
+              <h1 class="font-bold text-2xl">Smith</h1>
+              <p class="text-center font-bold">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nesciunt officia quam sed nam. Obcaecati quis nostrum nesciunt quibusdam numquam quia eius cupiditate repellendus sequi </p>
+            </div>
+
+          </div>
+
+          <!-- section-4 -->
+           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 p-10 place-items-center bg-black text-white">
+
+
+            <!-- no.1 -->
+
+            <div class="flex flex-col gap-5 items-center">
+              <h1 class="font bold tracking-widest text-6xl">UNICLUB</h1>
+              <div>
+                 <i class="fa-brands fa-square-facebook text-3xl"></i>
+                  <i class="fa-brands fa-square-instagram text-3xl"></i>
+                  <i class="fa-brands fa-square-twitter text-3xl"></i>
+                  <i class="fa-brands fa-square-youtube text-3xl"></i>
+                  <i class="fa-solid fa-cart-shopping text-2xl"></i>
+
+              </div>
+            </div>
+            <!-- no.2 -->
+
+            <div class="flex flex-col gap-3 md:mt-20">
+              <h1 class="font-bold text-2xl">QUICK LINKS</h1>
+              <ul class="flex flex-col gap-3">
+                <li class="font-bold text-xl">Home</li>
+                <li class="font-bold text-xl">About Us</li>
+                <li class="font-bold text-xl">Offer</li>
+                <li class="font-bold text-xl">Services</li>
+                <li class="font-bold text-xl">Contact Us</li>
+              </ul>
+
+            </div>
+
+            <!-- no-3 -->
+
+                <div class="flex flex-col gap-3 md:mt-10">
+              <h1 class="font-bold text-2xl">ABOUT</h1>
+              <ul class="flex flex-col gap-3">
+                <li class="font-bold text-xl">How It Work</li>
+                <li class="font-bold text-xl">Our Packages</li>
+                <li class="font-bold text-xl">Promotions</li>
+                <li class="font-bold text-xl">Refer A Friend</li>
+              </ul>
+
+            </div>
+            <div class="flex flex-col md:flex-col gap-3 md:mt-25">
+              <h1 class="font-bold text-2xl">HELP CENTER</h1>
+              <ul class="flex flex-col gap-3">
+                <li class="font-bold text-xl">Payments</li>
+                <li class="font-bold text-xl">Shipping</li>
+                <li class="font-bold text-xl">Product Returns</li>
+                <li class="font-bold text-xl">FAQs</li>
+                <li class="font-bold text-xl">Checkout</li>
+                <li class="font-bold text-xl">Other Issue</li>
+
+              </ul>
+
+            </div>
+           </div>
+           <hr class="text-white">
+
+           <footer class="bg-black h-[40vh]  flex items-center justify-center">
+            <div class="flex flex-col md:flex-row  items-center justify-between p-5 gap-10 md:gap-40">
+              <p class="font-bold text-xl text-white">© 2023 UNICLUB. All rights reserved.</p>
+              <p class="font-bold text-xl text-white">Thank You For The Watching This Page </p>
+            </div>
+           </footer>
+
+        </div>
+      </section>
+      <section id="shop">
+         <div class="bg-[url('./asset/Shade.png')] bg-cover bg-no-repeat h-dvh bg-contain">
+
+        </div>
+        <nav>
+          <ul
+            class="flex flex-col bg-black text-white px-3 text-xl lg:flex-row lg:gap-5 lg:p-3 lg:items-center justify-center"
+          ></ul>
+        </nav>
+        <div
+          id="cardcontainer"
+          class="gap-3 p-3 sm:grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"
+        ></div>
+       
+      </section>
+      <section id="view">
+        <article class="flex justify-center p-2"></article>
+      </section>
+    </main>
+    <script src="./main.js"></script>
+  
+</script>
+  </body>
+</html>
